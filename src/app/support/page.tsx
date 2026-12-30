@@ -31,10 +31,16 @@ export default function Support() {
           <h2>Contact us</h2>
           <p>
             Bug reports, questions, and feature ideas:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We typically respond
-            within 24–48 hours. When reporting a connection issue, mention the protocol
-            (SFTP, FTP, SMB, WebDAV, NFS, S3…), the server or NAS type, and your iOS
-            version.
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We aim to reply within
+            two business days, and the same day for data-loss or security issues. When
+            reporting a connection issue, mention your device and iOS version, the protocol
+            (SFTP, FTP, SMB, WebDAV, NFS, S3…), the server or NAS type, and the exact error
+            message.
+          </p>
+          <p>
+            Please <strong>never</strong> send passwords, private keys, or other secrets — we
+            never need them to help, and NexPort keeps them only in your device&apos;s
+            Keychain.
           </p>
 
           <h2>Getting started</h2>
@@ -63,7 +69,8 @@ export default function Support() {
           <ul>
             <li>Show in Files is available for <strong>WebDAV and SFTP</strong> connections only.</li>
             <li>For SFTP, connect once in NexPort first and trust the host key.</li>
-            <li>Files asks you to unlock the connection in NexPort before using it; the unlock is time-limited and only works while the device is unlocked.</li>
+            <li>Files asks you to unlock each connection in NexPort with Face ID or your passcode; the unlock lasts 5 minutes and only while the device is unlocked.</li>
+            <li>Passphrase-protected SSH keys stay app-only — use a password or an unencrypted key for Files.</li>
             <li>Files up to 100 MB finish in Files; larger downloads hand off to NexPort, and uploads over 100 MB should be started from NexPort.</li>
           </ul>
 
