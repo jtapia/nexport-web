@@ -7,7 +7,7 @@ import ImageZoom from "./ImageZoom";
 
 const proofItems = [
   { label: "Free tier", value: "3 connections" },
-  { label: "Privacy", value: "No account, no telemetry" },
+  { label: "Privacy", value: "Data not collected" },
   { label: "In Files", value: "WebDAV & SFTP" },
 ];
 
