@@ -7,14 +7,25 @@ import ImageZoom from "./ImageZoom";
 
 const STEP_DURATION = 5000;
 
-const steps = [
+type Step = {
+  label: string;
+  desc: string;
+  shot: string;
+  darkShot?: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+const steps: Step[] = [
   {
     label: "Add your server",
     desc: "Tap + → Set Up a NAS… for guided Synology, QNAP, TrueNAS, Nextcloud, or Mac steps — or Find Devices on Wi‑Fi to discover SFTP, FTP, SMB, WebDAV, and NFS nearby.",
-    shot: "/shots/find-devices.webp",
-    width: 1290,
-    height: 2796,
-    alt: "NexPort Nearby screen listing NAS and Mac servers found on Wi‑Fi, each with an Add button",
+    shot: "/shots/add-connection.webp",
+    darkShot: "/shots/add-connection-dark.webp",
+    width: 1170,
+    height: 2532,
+    alt: "NexPort add-connection menu listing each protocol, plus Set Up a NAS… and Find Devices on Wi‑Fi",
   },
   {
     label: "Show in Files",
@@ -108,6 +119,7 @@ export default function HowItWorks() {
                 >
                   <ImageZoom
                     src={asset(current.shot)}
+                    darkSrc={current.darkShot && asset(current.darkShot)}
                     alt={current.alt}
                     width={current.width}
                     height={current.height}

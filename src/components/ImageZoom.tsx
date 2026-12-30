@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface ImageZoomProps {
   src: string;
+  /** Optional dark-theme variant; swapped by the `dark:` variant with no JS or flash. */
+  darkSrc?: string;
   alt: string;
   className?: string;
   width?: number;
@@ -14,12 +16,14 @@ interface ImageZoomProps {
 
 export default function ImageZoom({
   src,
+  darkSrc,
   alt,
   className = "",
   width = 1200,
   height = 900,
 }: ImageZoomProps) {
   const [open, setOpen] = useState(false);
+  const [zoomSrc, setZoomSrc] = useState(src);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -42,8 +46,11 @@ export default function ImageZoom({
   const handleOpen = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation();
     e.preventDefault();
+    // Zoom whichever variant is on screen.
+    const dark = !!darkSrc && document.documentElement.classList.contains("dark");
+    setZoomSrc(dark ? darkSrc : src);
     setOpen(true);
-  }, []);
+  }, [src, darkSrc]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -76,7 +83,7 @@ export default function ImageZoom({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.85, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            src={src}
+            src={zoomSrc}
             alt={alt}
             className="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
@@ -86,22 +93,34 @@ export default function ImageZoom({
     </AnimatePresence>
   );
 
+  const image = (imgSrc: string) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={imgSrc}
+      alt={alt}
+      width={width}
+      height={height}
+      role="button"
+      tabIndex={0}
+      aria-label={`Zoom into ${alt}`}
+      className={`${className} cursor-zoom-in`}
+      onClick={handleOpen}
+      onKeyDown={handleKeyDown}
+      loading="lazy"
+    />
+  );
+
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        role="button"
-        tabIndex={0}
-        aria-label={`Zoom into ${alt}`}
-        className={`${className} cursor-zoom-in`}
-        onClick={handleOpen}
-        onKeyDown={handleKeyDown}
-        loading="lazy"
-      />
+      {darkSrc ? (
+        <>
+          {/* Hidden variant is display:none, so lazy loading never fetches it. */}
+          <span className="block dark:hidden">{image(src)}</span>
+          <span className="hidden dark:block">{image(darkSrc)}</span>
+        </>
+      ) : (
+        image(src)
+      )}
       {mounted && createPortal(modal, document.body)}
     </>
   );
