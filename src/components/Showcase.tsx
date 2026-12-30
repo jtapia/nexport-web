@@ -5,7 +5,21 @@ import { useRef } from "react";
 import { asset } from "@/lib/asset";
 import ImageZoom from "./ImageZoom";
 
-const shots = [
+type Shot = {
+  src: string;
+  darkSrc?: string;
+  width: number;
+  height: number;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  desc: string;
+};
+
+// Real NexPort screenshots (personal names, hosts, and usernames replaced),
+// except the two Apple Files / document-picker scenes, which can't be
+// captured from inside the app and stay as illustrations.
+const shots: Shot[] = [
   {
     src: "/shots/nas-in-files.webp",
     width: 1290,
@@ -25,28 +39,40 @@ const shots = [
     desc: "Because NexPort is a File Provider, your server shows up in the document picker across iOS — attach a file in Mail, edit in Pages, import into any app that reads from Files.",
   },
   {
-    src: "/shots/find-devices.webp",
-    width: 1290,
-    height: 2796,
-    alt: "NexPort Nearby screen listing NAS and Mac servers found on Wi‑Fi with their WebDAV, SMB, SFTP, FTP and NFS services",
+    src: "/shots/add-connection.webp",
+    darkSrc: "/shots/add-connection-dark.webp",
+    width: 1170,
+    height: 2532,
+    alt: "NexPort add-connection menu listing each protocol, plus Set Up a NAS… and Find Devices on Wi‑Fi",
     eyebrow: "Find devices",
     title: "Discover servers on Wi‑Fi.",
     desc: "Find Devices scans your local network for SFTP, FTP, SMB, WebDAV, and NFS. Or use Set Up a NAS… for guided steps for Synology, QNAP, TrueNAS, Nextcloud, and Mac Remote Login / File Sharing.",
   },
   {
-    src: "/shots/secure.webp",
-    width: 1290,
-    height: 2796,
-    alt: "NexPort Host Key screen showing a trusted ssh-ed25519 key, Keychain-stored credentials and a no-analytics privacy note",
-    eyebrow: "Secure by default",
-    title: "Verified keys. Keychain creds.",
-    desc: "SFTP and SSH verify host keys — a changed key is blocked until you confirm it. FTPS uses strict TLS with no silent downgrade. Passwords and private keys stay in the iOS Keychain.",
+    src: "/shots/browse.webp",
+    darkSrc: "/shots/browse-dark.webp",
+    width: 1170,
+    height: 2532,
+    alt: "NexPort browsing a Mac mini's home folder over SFTP, with a download button on every folder and a breadcrumb bar",
+    eyebrow: "Browse",
+    title: "A real file browser.",
+    desc: "Folders and files with dates and sizes, one-tap downloads, and a breadcrumb bar to jump back up the tree. Switch between list and grid, sort by name, size, or date, and show hidden files when you need them.",
   },
   {
-    src: "/shots/transfers.webp",
-    width: 1290,
-    height: 2796,
-    alt: "NexPort Transfers screen with a download and an upload in progress and an ask-before-overwrite conflict policy",
+    src: "/shots/connection-security.webp",
+    width: 1170,
+    height: 2532,
+    alt: "NexPort connection editor with Save password in Keychain, a plain-FTP encryption warning, and Require Face ID to Connect",
+    eyebrow: "Secure by default",
+    title: "Verified keys. Keychain creds.",
+    desc: "SFTP and SSH verify host keys — a changed key is blocked until you confirm it. FTPS uses strict TLS with no silent downgrade. Passwords and private keys stay in the iOS Keychain, and any connection can require Face ID.",
+  },
+  {
+    src: "/shots/transfers-history.webp",
+    darkSrc: "/shots/transfers-history-dark.webp",
+    width: 1170,
+    height: 2532,
+    alt: "NexPort Transfers screen with an Ask conflict policy, an empty queue, and a completed download in History",
     eyebrow: "Transfers you can trust",
     title: "A queue that tells you the truth.",
     desc: "Multi-select uploads and downloads with progress, cancel, retry, and conflict handling. Photo Backup sends your camera roll to a saved server, month by month, while NexPort is open.",
@@ -96,6 +122,7 @@ export default function Showcase() {
                 <div className="w-full max-w-[280px] rounded-[2rem] border border-border-light shadow-2xl shadow-accent/10 bg-card p-2 sm:p-2.5">
                   <ImageZoom
                     src={asset(shot.src)}
+                    darkSrc={shot.darkSrc && asset(shot.darkSrc)}
                     alt={shot.alt}
                     width={shot.width}
                     height={shot.height}
