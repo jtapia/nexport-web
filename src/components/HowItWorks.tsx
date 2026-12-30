@@ -14,7 +14,7 @@ const steps = [
     shot: "/shots/find-devices.webp",
     width: 1290,
     height: 2796,
-    alt: "NexPort Find Devices screen listing servers discovered on the local network",
+    alt: "NexPort Nearby screen listing NAS and Mac servers found on Wi‑Fi, each with an Add button",
   },
   {
     label: "Show in Files",
@@ -30,7 +30,7 @@ const steps = [
     shot: "/shots/any-app.webp",
     width: 1290,
     height: 2796,
-    alt: "A remote file from NexPort opened and shared through another iOS app",
+    alt: "Mail's Attach File picker browsing remote files on a NexPort Home NAS",
   },
 ];
 

@@ -95,7 +95,7 @@ export default function Hero() {
           <div className="w-full max-w-[300px] rounded-[2.2rem] border border-border-light shadow-2xl shadow-black/20 dark:shadow-black/60 bg-card p-2 sm:p-2.5 animate-[float_5s_ease-in-out_infinite]">
             <ImageZoom
               src={asset("/shots/nas-in-files.webp")}
-              alt="NexPort — your NAS shown in the iOS Files app, Browse → NexPort"
+              alt="iOS Files app Browse list showing NexPort with a Home NAS over WebDAV and a Mac mini over SFTP"
               width={1290}
               height={2796}
               className="w-full h-auto block rounded-[1.7rem]"
