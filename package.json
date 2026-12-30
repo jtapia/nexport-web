@@ -11,10 +11,10 @@
     "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
-    "framer-motion": "^12.37.0",
-    "next": "^16.1.7",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "framer-motion": "^12.43.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "browserslist": [
     "last 2 Chrome versions",
@@ -23,15 +23,15 @@
     "last 2 Edge versions"
   ],
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260424.1",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.1.7",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "wrangler": "^4.87.0"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }
