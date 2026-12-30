@@ -85,13 +85,29 @@ export default function PrivacyPolicy() {
           </p>
 
           <h2>What stays on your device</h2>
-          <p>The following is stored locally and never leaves your device unless you choose to share it:</p>
+          <p>The following is stored locally on your device:</p>
           <ul>
-            <li>Saved connection profiles (host, port, user name, protocol, options)</li>
-            <li>Credentials and keys in the iOS Keychain</li>
-            <li>Trusted host keys and connection preferences</li>
+            <li>Saved connection profiles (name, host, port, user name, protocol, options)</li>
+            <li>Credentials and keys in the iOS Keychain — never written to logs or exports</li>
+            <li>Trusted host-key fingerprints and connection preferences</li>
+            <li>Files you download, until you move, export, or delete them</li>
             <li>Pro entitlement state via Apple&apos;s StoreKit (not a license flag we host)</li>
-            <li>Transfer history and app settings</li>
+          </ul>
+
+          <h2>Optional iCloud sync</h2>
+          <p>
+            If you turn on <strong>Sync Connections via iCloud</strong> in Settings (off by
+            default), your connection profiles — name, host, port, user name, protocol, and
+            options — are kept in your own private iCloud storage so your other devices
+            receive them. Passwords and private keys are never synced. We cannot read your
+            iCloud data.
+          </p>
+
+          <h2>Your choices</h2>
+          <ul>
+            <li>Delete any saved connection, along with its Keychain credentials, from within the app.</li>
+            <li>Delete downloaded files from the app&apos;s storage.</li>
+            <li>Removing the app removes its on-device data, following standard iOS behavior.</li>
           </ul>
 
           <h2>Purchases</h2>
