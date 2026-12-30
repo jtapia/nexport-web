@@ -1,0 +1,22 @@
+name = "nexport-web"
+main = "./worker/index.ts"
+compatibility_date = "2026-03-17"
+workers_dev = true
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+
+# Routes must be declared here, not only in the Cloudflare dashboard: a
+# `wrangler deploy` overwrites the remote config with this file, so omitting
+# them unbinds jtapia.dev/nexport from the Worker and takes the site down.
+# BOTH entries are needed so the bare path redirects correctly.
+#
+# Everything else on jtapia.dev keeps hitting the existing "jtapia-dev" Worker.
+[[routes]]
+pattern = "jtapia.dev/nexport/*"
+zone_name = "jtapia.dev"
+
+[[routes]]
+pattern = "jtapia.dev/nexport"
+zone_name = "jtapia.dev"
